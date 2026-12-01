@@ -1,0 +1,46 @@
+# Individual Report – ASTRA: sEMG-Based Machine Learning Classification
+
+**Student:** Maria Alejandra León Suárez  
+**Student ID:** A00842738  
+**Member:** M01  
+**Course:** Machine Learning and IoT Apps  
+**GitHub:** @MarAleja
+
+### Individual contribution
+
+My main contribution to the ASTRA project was the design and development of the experimental data acquisition code for surface electromyography (sEMG). The objective was to create a structured and reproducible dataset capable of supporting a supervised machine learning model for cervical muscle activity classification.
+
+The experimental protocol consisted of acquiring sEMG signals from the left splenius capitis muscle during two conditions: neutral head posture and cervical extension. An Arduino UNO R4 WiFi was used for signal digitization at a sampling frequency of 1,000 Hz with a 14-bit ADC resolution.
+
+The acquisition methodology incorporated standardized auditory cues, automatic phase labeling, metadata generation, and predefined quality-control criteria. A total of 104 recordings were collected across 10 independent electrode-placement sessions, of which 100 were accepted for training.
+
+### Signal processing and machine learning
+
+The signal processing pipeline included analog band-pass filtering from 40 to 450 Hz, DC component removal, and digital notch filtering at 60 Hz and its harmonics.
+
+Six features were extracted from non-overlapping 100 ms windows:
+
+- Mean Absolute Value (MAV)
+- Root Mean Square (RMS)
+- Waveform Length (WL)
+- Zero Crossings (ZC)
+- Mean Frequency (MNF)
+- Median Frequency (MDF)
+
+The selected model was a Decision Tree classifier with a maximum depth of three. It was trained using 7,996 feature windows and evaluated through Leave-One-Session-Out cross-validation, achieving a mean classification accuracy of 87.7% and a minimum session accuracy of 73.88%.
+
+### Live functionality test
+
+[Insert the results and evidence obtained during the live demonstration, including the observed classification performance, system response, and any technical limitations.]
+
+### Individual conclusion
+
+This project allowed me to understand the importance of experimental design and data quality in biomedical machine learning applications. Developing the acquisition methodology demonstrated that classification performance depends not only on the selected algorithm but also on electrode placement, sampling consistency, signal preprocessing, and reliable data labeling.
+
+One of the most relevant lessons was the importance of separating entire acquisition sessions during model validation to prevent data leakage and obtain a more realistic estimation of generalization performance.
+
+The integration of bioinstrumentation, digital signal processing, and supervised machine learning provides a promising approach for detecting cervical muscle activation within the ASTRA rehabilitation system. However, further validation is required before extending its application to other individuals or clinical populations.
+
+### Repository
+
+https://github.com/MarAleja/DataBase_Model_ASTRA
